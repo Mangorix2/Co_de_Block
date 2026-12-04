@@ -4,8 +4,8 @@ const express = require('express');
 const app = express()
 app.use(express.json());
 
-const port = 3000
-const db = new sqlite3.Database('block.db', (err) => {
+const port = process.env.PORT || 3000
+const db = new sqlite3.Database(process.env.DB_PATH || 'block.db', (err) => {
     if (err) {
         console.error('DB konnte nicht geöffnet werden:', err.message);
     }
@@ -77,13 +77,9 @@ db.serialize(() => {
 
 // Endpoint for testing if the backend is running
 app.get('/health', (req, res) => {
-    res.send('HEALTHY: Backend running on Port: ' + port)
+    res.send('HEALTHY: Backend running on Port: ' + req.socket.localPort)
 })
 
-// TEST
-app.get('/', (req, res) => {
-    res.send('Hello World!')
-})
 
 function validateCurrentlvl(value) {
     const level = Number(value);
@@ -159,9 +155,11 @@ app.post('/codeExec', (req, res) => {
     });
 });
 
-app.listen(port, () => {
-    console.log(`Backend is listening on port ${port}`)
-})
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`Backend is listening on port ${port}`)
+    })
+}
 
 // Helper function for /codeExec
 // creates a list with the commands with all the blocks
@@ -192,3 +190,5 @@ function createInstructions(blocks) {
     })
     return list
 }
+
+module.exports = { app, db }
