@@ -1,0 +1,17 @@
+.game-side-panel {
+    min-height: 0;
+}
+
+.game-grid-panel,
+.game-block-panel {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.game-grid-panel {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+

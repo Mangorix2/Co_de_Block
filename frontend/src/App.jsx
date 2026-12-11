@@ -13,7 +13,7 @@ function App() {
         onNextLevel={() => setCurrentLevel((level) => level + 1)}
       />
       <main>
-        <Gamepage />
+        <Gamepage currentLevel={currentLevel} />
       </main>
     </div>
   );

@@ -1,0 +1,55 @@
+.game-grid-container {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    padding: 20px;
+    width: 100%;
+}
+
+.game-grid {
+    border-left: 1px solid #64748b;
+    border-top: 1px solid #64748b;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+}
+
+.game-grid-row {
+    display: grid;
+    flex: 1 1 0;
+    grid-auto-rows: minmax(0, 1fr);
+    min-height: 0;
+}
+
+.game-grid-cell {
+    align-items: center;
+    background: #fff;
+    border-bottom: 1px solid #64748b;
+    border-right: 1px solid #64748b;
+    display: flex;
+    font-size: 12px;
+    font-weight: 700;
+    justify-content: center;
+    min-height: 0;
+    min-width: 0;
+}
+
+.game-grid-cell--start {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.game-grid-cell--goal {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.game-grid-cell--start.game-grid-cell--goal {
+    background: #e9d5ff;
+    color: #6b21a8;
+}
