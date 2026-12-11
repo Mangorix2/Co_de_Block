@@ -1,0 +1,85 @@
+.app-header {
+    align-items: center;
+    background: #fff;
+    border-bottom: 1px solid #e8edf3;
+    color: #17243a;
+    display: flex;
+    height: 52px;
+    justify-content: space-between;
+    padding: 0 28px;
+}
+
+.app-brand {
+    align-items: center;
+    display: flex;
+}
+
+.brand-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: -0.35px;
+}
+
+.brand-tagline {
+    color: #7d899a;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.transport-controls {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+}
+
+.transport-button {
+    align-items: center;
+    background: #fff;
+    border: 0;
+    color: #8793a4;
+    display: inline-flex;
+    height: 36px;
+    justify-content: center;
+    padding: 0;
+    width: 36px;
+}
+
+.transport-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.transport-button svg {
+    fill: currentColor;
+    height: 18px;
+    width: 18px;
+}
+
+.transport-button-start {
+    color: #43a77b;
+}
+
+@media (max-width: 480px) {
+    .app-header {
+        padding: 0 16px;
+    }
+
+    .transport-controls {
+        gap: 4px;
+    }
+
+    .transport-button {
+        height: 32px;
+        width: 32px;
+    }
+
+    .brand-tagline {
+        display: none;
+    }
+}

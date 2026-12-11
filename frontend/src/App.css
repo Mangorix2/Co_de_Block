@@ -1,0 +1,7 @@
+.app-shell {
+  min-height: 100vh;
+}
+
+.game-workspace {
+  height: calc(100vh - 52px);
+}

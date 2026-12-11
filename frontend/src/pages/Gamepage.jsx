@@ -1,9 +1,9 @@
 import ForwardBlock from "../components/blocks/ForwardBlock.jsx";
 export default function Gamepage() {
     return (
-        <div className="row g-0">
-            <div className="col-7 bg-success vh-100"></div>
-            <div className="col-5 bg-danger vh-100 d-flex flex-column">
+        <div className="row g-0 game-workspace">
+            <div className="col-7 bg-success"></div>
+            <div className="col-5 bg-danger d-flex flex-column">
                 <div className="flex-fill bg-warning">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60"
                          xmlns:c2pa="http://c2pa.org/manifest">
