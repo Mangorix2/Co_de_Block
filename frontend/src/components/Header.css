@@ -3,9 +3,9 @@
     background: #fff;
     border-bottom: 1px solid #e8edf3;
     color: #17243a;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     height: 52px;
-    justify-content: space-between;
     padding: 0 28px;
 }
 
@@ -32,10 +32,33 @@
     margin-top: 3px;
 }
 
+.level-controls {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.next-level-button {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    color: #17243a;
+    font-size: 13px;
+    padding: 5px 9px;
+    white-space: nowrap;
+}
+
+.next-level-button:hover {
+    background: #f4f6f8;
+}
+
 .transport-controls {
     align-items: center;
     display: flex;
     gap: 8px;
+    justify-self: end;
 }
 
 .transport-button {
@@ -67,19 +90,32 @@
 
 @media (max-width: 480px) {
     .app-header {
-        padding: 0 16px;
+        padding: 0 12px;
     }
 
-    .transport-controls {
+    .level-controls {
         gap: 4px;
     }
 
     .transport-button {
-        height: 32px;
-        width: 32px;
+        height: 30px;
+        width: 30px;
     }
 
     .brand-tagline {
         display: none;
+    }
+
+    .next-level-button {
+        font-size: 12px;
+        padding: 5px 7px;
+    }
+
+    .transport-controls {
+        gap: 2px;
+    }
+
+    .brand-name {
+        font-size: 15px;
     }
 }

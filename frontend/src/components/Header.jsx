@@ -1,6 +1,6 @@
 import './Header.css';
 
-export default function Header() {
+export default function Header({ currentLevel, onNextLevel }) {
     return (
         <header className="app-header">
             <div className="app-brand">
@@ -8,6 +8,12 @@ export default function Header() {
                     <span className="brand-name">Co_de_Block</span>
                     <span className="brand-tagline">Besser als Scratch</span>
                 </div>
+            </div>
+            <div className="level-controls">
+                <span>Level {currentLevel}</span>
+                <button className="next-level-button" type="button" onClick={onNextLevel}>
+                    Next Level
+                </button>
             </div>
             <div className="transport-controls" role="group" aria-label="Steuerung">
                 <button className="transport-button" type="button" aria-label="Stop" title="Stop" disabled>
